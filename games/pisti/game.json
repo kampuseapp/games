@@ -1,0 +1,9 @@
+{
+  "id": "pisti",
+  "name": "Pişti",
+  "emoji": "🃏",
+  "kind": "table",
+  "players": { "min": 2, "max": 4 },
+  "turnSeconds": 30,
+  "about": "Play three 52-card rounds; the highest cumulative score wins."
+}
