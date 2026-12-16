@@ -1,0 +1,12 @@
+{
+  "id": "sayi-avi",
+  "name": "Sayı Avı",
+  "emoji": "🔢",
+  "kind": "table",
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "turnSeconds": 30,
+  "about": "Rakamları farklı 4 basamaklı gizli sayıyı rakipten önce bul! + doğru yerde, - yanlış yerde."
+}
