@@ -1,0 +1,12 @@
+{
+  "id": "hafiza-duellosu",
+  "name": "Hafıza Düellosu",
+  "emoji": "🃏",
+  "kind": "table",
+  "players": {
+    "min": 2,
+    "max": 4
+  },
+  "turnSeconds": 20,
+  "about": "Kartları aç, eşleri bul ve ekstra hamle kazan. En çok çifti toplayan oyunu kazanır."
+}
