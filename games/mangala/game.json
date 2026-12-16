@@ -1,0 +1,12 @@
+{
+  "id": "mangala",
+  "name": "Mangala",
+  "emoji": "🪨",
+  "kind": "table",
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "turnSeconds": 30,
+  "about": "Geleneksel Türk Mangala oyunu: taşları dağıt, hazineni doldur ve rakibinin taşlarını topla."
+}
