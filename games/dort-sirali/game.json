@@ -1,0 +1,12 @@
+{
+  "id": "dort-sirali",
+  "name": "Dört Sıralı",
+  "emoji": "🔴",
+  "kind": "table",
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "turnSeconds": 20,
+  "about": "Sırayla pullarını sütunlara bırak. Yatay, dikey veya çapraz 4 pulu yan yana getiren ilk oyuncu kazanır!"
+}
