@@ -1,0 +1,12 @@
+{
+  "id": "mayin-avcisi",
+  "name": "Mayın Avcısı",
+  "emoji": "🚩",
+  "kind": "table",
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "turnSeconds": 25,
+  "about": "7×7 tarlada 9 mayından kaçınarak kareleri aç, en çok puanı topla. 3 canı biten kaybeder."
+}
