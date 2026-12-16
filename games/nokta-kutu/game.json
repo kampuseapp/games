@@ -1,0 +1,12 @@
+{
+  "id": "nokta-kutu",
+  "name": "Nokta ve Kutu",
+  "emoji": "🟦",
+  "kind": "table",
+  "players": {
+    "min": 2,
+    "max": 4
+  },
+  "turnSeconds": 25,
+  "about": "Noktaları çizgilerle birleştir, kutuları kapat! Kutu kapatan oyuncu bir hamle daha kazanır."
+}
