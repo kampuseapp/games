@@ -1,0 +1,9 @@
+{
+  "id": "kelimeyun",
+  "name": "Kelimeyun",
+  "emoji": "🔤",
+  "kind": "table",
+  "players": { "min": 2, "max": 4 },
+  "turnSeconds": 60,
+  "about": "15×15 çarpanlı tahtada 7 harfli ıstakandan kelimeler türet, en yüksek puanı topla!"
+}
