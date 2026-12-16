@@ -1,0 +1,12 @@
+{
+  "id": "yalan-zar",
+  "name": "Yalan Zar",
+  "emoji": "🎲",
+  "kind": "table",
+  "players": {
+    "min": 2,
+    "max": 4
+  },
+  "turnSeconds": 25,
+  "about": "Gizli zarlarla tahmin yürüt, iddiayı yükselt ve blöfleri yakala. 1'ler jokerdir; son kalan kazanır."
+}
