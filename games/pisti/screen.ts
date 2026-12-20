@@ -39,7 +39,6 @@ const SUITS: Record<Card['suit'], { symbol: string; red: boolean }> = {
 const SOUND_FILES = {
   contact1: new URL('./assets/contact1.wav', import.meta.url).href,
   contact2: new URL('./assets/contact2.wav', import.meta.url).href,
-  shuffle: new URL('./assets/shuffle-soft.wav', import.meta.url).href,
 }
 const kampuse = await connect<View>('pisti')
 const words = TEXT[kampuse.lang]
@@ -397,13 +396,13 @@ function playSound(kind: 'select' | 'play' | 'capture' | 'pisti' | 'deal' | 'win
     switch (kind) {
       case 'select': play('contact1', 0.075); break
       case 'play': play('contact2', 0.14); break
-      case 'deal': play('shuffle', 0.12); window.setTimeout(() => play('contact1', 0.08), 170); break
-      case 'capture': play('contact2', 0.13); window.setTimeout(() => play('shuffle', 0.075), 110); break
+      case 'deal': play('contact1', 0.12); window.setTimeout(() => play('contact1', 0.08), 170); break
+      case 'capture': play('contact2', 0.13); window.setTimeout(() => play('contact1', 0.075), 110); break
       case 'pisti': play('contact2', 0.17); window.setTimeout(() => play('contact1', 0.095), 100); break
-      case 'win': play('shuffle', 0.1); window.setTimeout(() => play('contact2', 0.1), 180); break
-      case 'finish': play('shuffle', 0.095); break
+      case 'win': play('contact1', 0.1); window.setTimeout(() => play('contact2', 0.1), 180); break
+      case 'finish': play('contact1', 0.095); break
       case 'deckShuffle':
-        for (let i = 0; i < 4; i += 1) window.setTimeout(() => play(i % 2 ? 'contact1' : 'shuffle', 0.11), i * 150)
+        for (let i = 0; i < 4; i += 1) window.setTimeout(() => play(i % 2 ? 'contact2' : 'contact1', 0.11), i * 150)
         break
     }
   } catch {
