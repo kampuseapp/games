@@ -1,4 +1,4 @@
-import { defineRules, refuse, type Context } from '@kampuse/games-kit/rules'
+import { defineRules, refuse } from '@kampuse/games-kit/rules'
 import {
   BOARD_SIZE,
   LETTER_POINTS,
@@ -62,7 +62,7 @@ export type View = {
 const CENTER = 7 * BOARD_SIZE + 7
 const RACK_SIZE = 7
 
-function shuffle<T>(arr: T[], ctx: Context): T[] {
+function shuffle<T>(arr: T[], ctx: { random(): number }): T[] {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(ctx.random() * (i + 1))
     const tmp = arr[i]
@@ -471,7 +471,7 @@ export default defineRules<State, Move, View>({
     if (state.winners !== null || state.next !== side) return []
     const rack = state.racks[side]
     const out: Move[] = [{ kind: 'pass' }]
-    const MAX_PLACE_MOVES = 10
+    const MAX_PLACE_MOVES = 6
 
     if (state.board[CENTER] === null) {
       for (const w of WORDS) {
@@ -485,19 +485,21 @@ export default defineRules<State, Move, View>({
       return out
     }
 
-    // Collect occupied anchor cells (limit to first 12 to stay well under 50ms)
+    // Collect occupied anchor cells (limit to first 6 to stay well under 50ms)
     const anchors: { r: number; c: number; letter: string }[] = []
     for (let idx = 0; idx < state.board.length; idx++) {
       const cell = state.board[idx]
       if (cell) {
         anchors.push({ r: Math.floor(idx / BOARD_SIZE), c: idx % BOARD_SIZE, letter: cell.letter })
-        if (anchors.length >= 12) break
+        if (anchors.length >= 6) break
       }
     }
 
     for (const a of anchors) {
       const candidates = WORDS_BY_CHAR.get(a.letter) ?? []
-      for (const w of candidates) {
+      const limit = Math.min(candidates.length, 600)
+      for (let i = 0; i < limit; i++) {
+        const w = candidates[i]
         const pos = w.indexOf(a.letter)
         if (pos === -1) continue
 

@@ -1,7 +1,7 @@
 {
   "id": "kelimeyun",
   "name": "Kelimeyun",
-  "emoji": "🔤",
+  "emoji": "🧩",
   "kind": "table",
   "players": { "min": 2, "max": 4 },
   "turnSeconds": 60,

@@ -8,7 +8,7 @@ test('setup deals 7 tiles to each player and hides opponent racks', () => {
   assert.equal(game.view(0).rack.length, 7)
   assert.equal(game.view(1).rack.length, 7)
   assert.equal(game.view(null).rack.length, 0)
-  assert.equal(game.view(0).bagCount, 86)
+  assert.equal(game.view(0).bagCount, 95)
 })
 
 test('first word must cover center star and connect on subsequent moves', () => {

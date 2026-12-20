@@ -94,7 +94,7 @@ const app = document.getElementById('app')!
 app.innerHTML = `
   <div class="top-bar">
     <div class="players"></div>
-    <div class="bag-pill">${say('bag')}<b class="bag-count">86</b></div>
+    <div class="bag-pill">${say('bag')}<b class="bag-count">95</b></div>
   </div>
   <div class="status-row">
     <div class="status-text"></div>
