@@ -1,0 +1,9 @@
+{
+  "id": "amiral-batti",
+  "name": "Amiral Battı",
+  "emoji": "🚢",
+  "kind": "table",
+  "players": { "min": 2, "max": 2 },
+  "turnSeconds": 45,
+  "about": "Hide your fleet, then take turns firing. A hit lets you shoot again. Sink every enemy ship."
+}
