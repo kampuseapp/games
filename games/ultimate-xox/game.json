@@ -1,0 +1,9 @@
+{
+  "id": "ultimate-xox",
+  "name": "Ultimate XOX",
+  "emoji": "❌",
+  "kind": "table",
+  "players": { "min": 2, "max": 2 },
+  "turnSeconds": 30,
+  "about": "Nine small XOX boards in one. Your square sends the other player to that board. Win three small boards in a row."
+}
