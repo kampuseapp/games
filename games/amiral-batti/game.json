@@ -1,0 +1,12 @@
+{
+  "id": "amiral-batti",
+  "name": "Amiral Battı",
+  "emoji": "🚢",
+  "kind": "table",
+  "players": {
+    "min": 2,
+    "max": 2
+  },
+  "turnSeconds": 25,
+  "about": "7×7 denizde rakip gemilerini bul ve batır! İsabet ettirirsen sıra sende kalır."
+}
