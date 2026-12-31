@@ -1,0 +1,17 @@
+{
+  "name": "kampuse-games",
+  "private": true,
+  "description": "The games students play in Kampüse, made by anyone.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "new": "kampuse new",
+    "dev": "kampuse dev",
+    "check": "kampuse check",
+    "build": "kampuse build"
+  },
+  "dependencies": {
+    "@kampuse/games-kit": "github:kampuseapp/games-kit#519b50af2c77d63a666d122fd6961d7a393f630a"
+  }
+}

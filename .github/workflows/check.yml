@@ -1,13 +1,16 @@
-# Every pull request: the games it changes must pass the kit's checks (npm run check-game), and only maintainers may change
-# anything outside games/. Pushes to main check every game.
+# Every pull request: one game, checked by the kit (npm run check), with a preview anyone can play that is this very version. A maintainer's
+# may have several games, and needs no preview. Pushes to main check every game made with kit 2: the first ones, made with kit 1, are
+# checked when somebody brings them over.
 #
-# A pull request's code is never trusted. This workflow runs on `pull_request` (never `pull_request_target`), so a pull request
-# from a fork gets no secrets and a read-only token; it asks only to read the repository, and keeps no credentials in the checkout.
-# The repository's settings also hold a first-time contributor's workflow until a maintainer approves it.
+# A pull request's code is never trusted. This runs on `pull_request` (never `pull_request_target`), so a fork's gets no secrets and a
+# read-only token. The kit that judges it is the one main names, installed from main's own package.json: a pull request cannot bring its
+# own judge. The game's code is read first, and run only if that finds nothing, in a process with no network and nothing to read.
+# The repository's settings also hold a first-time contributor's run until a maintainer starts it.
 name: Check games
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
 
@@ -17,10 +20,6 @@ permissions:
 concurrency:
   group: check-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
-
-env:
-  # The kit whose checks every game must pass (github.com/kampuseapp/games-kit), pinned to one commit.
-  KIT_REF: 16dd3f3792fb2c1b3dde8090cd61fecda11a3a9e
 
 jobs:
   check:
@@ -35,23 +34,27 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: The kit
+      - name: The judge, from main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: kampuseapp/games-kit
-          ref: ${{ env.KIT_REF }}
-          path: kit
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: judge
           persist-credentials: false
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
 
+      # Once: the pull request that brings main its first kit is judged by the one it brings, if a maintainer sent it.
+      - name: The first judge
+        if: hashFiles('judge/package.json') == '' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)
+        run: cp catalog/package.json catalog/package-lock.json judge/
+
       - name: Install the kit (without install scripts)
-        working-directory: kit
+        working-directory: judge
         run: npm ci --ignore-scripts
 
-      - name: Which games to check
+      - name: Which games
         id: games
         working-directory: catalog
         env:
@@ -61,34 +64,54 @@ jobs:
         run: |
           if [ "$EVENT" = pull_request ]; then
             changed=$(git diff --name-only "$BASE"...HEAD)
-            outside=$(printf '%s\n' "$changed" | grep -v '^games/' | grep -v '^$' || true)
-            if [ -n "$outside" ] && [ "$AUTHOR" != OWNER ] && [ "$AUTHOR" != MEMBER ] && [ "$AUTHOR" != COLLABORATOR ]; then
-              echo "::error::A pull request may change only folders in games/. It also changes:"
-              printf '%s\n' "$outside"
-              exit 1
+            ids=$(printf '%s\n' "$changed" | grep '^games/[^/]*/' | cut -d/ -f2 | sort -u || true)
+            if [ "$AUTHOR" = OWNER ] || [ "$AUTHOR" = MEMBER ] || [ "$AUTHOR" = COLLABORATOR ]; then
+              echo "maintainer=1" >> "$GITHUB_OUTPUT"
+            else
+              outside=$(printf '%s\n' "$changed" | grep -v '^games/[^/]*/' | grep -v '^$' || true)
+              if [ -n "$outside" ]; then
+                echo "::error::A pull request may change only its game's folder. It also changes:"
+                printf '%s\n' "$outside"
+                exit 1
+              fi
+              if [ "$(printf '%s\n' "$ids" | grep -c .)" -gt 1 ]; then
+                echo "::error::One game in each pull request. This one changes:" $ids
+                exit 1
+              fi
             fi
-            ids=$(printf '%s\n' "$changed" | grep '^games/[^/]*/' | cut -d/ -f2 | sort -u)
+            for id in $ids; do git cat-file -e "$BASE:games/$id/game.json" 2>/dev/null && echo "::notice::games/$id is in already: is this from its maker?"; done
           else
-            ids=$(find games -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
+            ids=$(grep -lE '"kit"[[:space:]]*:[[:space:]]*2' games/*/game.json | cut -d/ -f2 | sort)
+            echo "::notice::Made with kit 1, not checked here:" $(grep -LE '"kit"[[:space:]]*:[[:space:]]*2' games/*/game.json | cut -d/ -f2 | sort)
           fi
-          # Only folders that are still there (a pull request may remove a game).
           keep=''
-          for id in $ids; do [ -d "games/$id" ] && keep="$keep $id"; done
+          for id in $ids; do
+            case "$id" in *[!a-z0-9-]*) echo "::error::games/$id: only a to z, digits and dashes."; exit 1;; esac
+            [ -d "games/$id" ] && keep="$keep $id"
+          done
           echo "ids=$keep" >> "$GITHUB_OUTPUT"
-          echo "Games to check:${keep:- none}"
 
-      - name: npm run check-game
+      - name: npm run check
         if: steps.games.outputs.ids != ''
-        working-directory: kit
         env:
           IDS: ${{ steps.games.outputs.ids }}
+          EVENT: ${{ github.event_name }}
+          MAINTAINER: ${{ steps.games.outputs.maintainer }}
+          # A stranger's text: only ever read from the environment, never written into a command.
+          BODY: ${{ github.event.pull_request.body }}
+          KAMPUSE_NO_NETWORK: '1'
+          KAMPUSE_PREVIEW_TRIES: '12'
         run: |
+          preview=$(printf '%s\n' "$BODY" | sed -n 's/^[[:space:]]*\**Preview:\**[[:space:]]*<\{0,1\}\(https:\/\/[A-Za-z0-9./_-]*\).*/\1/p' | head -1)
+          if [ "${#preview}" -lt 12 ]; then preview=''; fi
+          if [ "$EVENT" = pull_request ] && [ -z "$preview" ] && [ -z "$MAINTAINER" ]; then
+            echo "::error::The description needs a line \"Preview: https://…\" where anyone can play this version (README, \"Put it up\")."
+            exit 1
+          fi
           failed=0
           for id in $IDS; do
-            echo "::group::$id"
-            # GitHub's bash runs with pipefail: the pipe fails when check-game does.
-            if ! npm run --silent check-game -- "$GITHUB_WORKSPACE/catalog/games/$id" 2>&1 | tee "report-$id.txt"; then failed=1; fi
-            echo "::endgroup::"
-            { echo "### games/$id"; echo '```'; cat "report-$id.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            if [ -n "$preview" ]; then set -- --preview "$preview"; else set --; fi
+            if ! node judge/node_modules/@kampuse/games-kit/cli/kampuse.mjs check "$GITHUB_WORKSPACE/catalog/games/$id" "$@" 2>&1 | tee report.txt; then failed=1; fi
+            { echo "### games/$id"; echo '```'; sed 's/```/ʼʼʼ/g' report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
           exit $failed

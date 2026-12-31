@@ -1,15 +1,16 @@
+Preview: https://
+<!-- Needed. Where anyone can play this very version (README, "Put it up"). Open it on your phone first. -->
+
+Kampüse username: @
+<!-- The game says "Yapan: @username", and it is where your game's news reaches you. The same as "by" in game.json. -->
+
 ## The game
 
-<!-- Its name, what it is in a sentence, and how many play it. -->
+<!-- What it is in a sentence, and what is yours in it. If it follows a known game, say which rules. -->
 
-## Your Kampüse username
+## Before you send it
 
-<!-- The game says who made it: "Made by @username". Leave it empty if you'd rather not be named. -->
-
-## Checklist
-
-- [ ] One game, in `games/<id>/`, and nothing changed outside it
-- [ ] `npm run check-game -- games/<id>` passes in the kit
-- [ ] I played it in the simulator with every number of players it allows
-- [ ] It works on a phone screen, in Turkish and English
-- [ ] I made it, or have the right to everything in it (code, art, sounds, fonts), and Kampüse may host it and show it to players
+- [ ] `npm run check -- <id>` says **Ready**
+- [ ] I played it to the end on a phone, in Turkish and English, by day and by night, with every number of players
+- [ ] I made it or have the right to everything in it (code, art, sounds, words), and the maker of anything else is named in its folder
+- [ ] Kampüse may host it and show it to players

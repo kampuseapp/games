@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --ignore-scripts",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Referrer-Policy", "value": "no-referrer" }] },
+    { "source": "/g/(.*)/screen.html", "headers": [{ "key": "Content-Security-Policy", "value": "sandbox allow-scripts" }] },
+    { "source": "/catalog.json", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+  ]
+}
