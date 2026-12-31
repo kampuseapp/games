@@ -1,0 +1,10 @@
+{
+  "Pick one of your own pits.": "Kendi kuyularından birini seç.",
+  "That pit is empty.": "Bu kuyu boş.",
+  "Your last stone fell in your treasury: play again.": "Son taş hazinene düştü, bir daha oyna.",
+  "{who} plays again.": "{who} bir daha oynuyor.",
+  "You took {n} stones.": "{n} taş aldın.",
+  "{who} took {n} stones.": "{who} {n} taş aldı.",
+  "Time ran out for {who}: a pit was picked for them.": "{who} için süre doldu, bir kuyu seçildi.",
+  "Pit {n}": "{n}. kuyu"
+}

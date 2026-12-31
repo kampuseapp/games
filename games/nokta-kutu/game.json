@@ -1,0 +1,18 @@
+{
+  "id": "nokta-kutu",
+  "kit": 2,
+  "name": { "tr": "Nokta ve Kutu", "en": "Dots and Boxes" },
+  "emoji": "🟦",
+  "kind": "table",
+  "players": { "min": 2, "max": 4 },
+  "turnSeconds": 20,
+  "about": { "tr": "Çizgi çek, kutuları kap.", "en": "Draw lines, close boxes." },
+  "how": [
+    { "tr": "Sıran gelince iki noktanın arasına dokun: bir çizgi çekersin.", "en": "On your turn, tap between two dots: you draw a line." },
+    { "tr": "Dördüncü kenarı çeken kutuyu kapar ve bir daha oynar.", "en": "Whoever draws the fourth side takes the box and plays again." },
+    { "tr": "Bütün kutular kapanınca en çok kutusu olan kazanır.", "en": "When every box is taken, the most boxes win." }
+  ],
+  "by": "ibidi",
+  "table": "navy",
+  "colors": true
+}

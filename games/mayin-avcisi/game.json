@@ -1,0 +1,19 @@
+{
+  "id": "mayin-avcisi",
+  "kit": 2,
+  "name": { "tr": "Mayın Avcısı", "en": "Minefield" },
+  "emoji": "💣",
+  "kind": "table",
+  "players": { "min": 2, "max": 2 },
+  "turnSeconds": 30,
+  "about": { "tr": "Mayına basmadan en çok kareyi aç.", "en": "Open the most squares, miss the mines." },
+  "how": [
+    { "tr": "Sırayla birer kare açarsınız. Açtığın her kare bir puan.", "en": "You open a square each in turn. Every square you open is a point." },
+    { "tr": "Sayı, çevresindeki sekiz karede kaç mayın olduğunu söyler.", "en": "A number tells how many mines are in the eight squares around it." },
+    { "tr": "Çevresinde hiç mayın yoksa komşuları da senin için açılır.", "en": "With no mine around it, its neighbours open for you too." },
+    { "tr": "Üçüncü mayına basan kaybeder. Güvenli kareler bitince puanı çok olan kazanır.", "en": "A third mine loses. When the safe squares are gone, the most points win." }
+  ],
+  "by": "ibidi",
+  "table": "brick",
+  "colors": true
+}

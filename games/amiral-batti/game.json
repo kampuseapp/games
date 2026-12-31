@@ -1,0 +1,18 @@
+{
+  "id": "amiral-batti",
+  "kit": 2,
+  "name": { "tr": "Amiral Battı", "en": "Battleships" },
+  "emoji": "🚢",
+  "kind": "table",
+  "players": { "min": 2, "max": 2 },
+  "turnSeconds": 25,
+  "about": { "tr": "Rakibin gemilerini bul ve batır.", "en": "Find their ships and sink them." },
+  "how": [
+    { "tr": "Büyük deniz rakibin. Bir kareye dokun, oraya atış yaparsın.", "en": "The large sea is theirs. Tap a square to fire at it." },
+    { "tr": "Vurursan bir daha atarsın.", "en": "Hit a ship and you fire again." },
+    { "tr": "Her karesi vurulan gemi batar. Gemiler birbirine değmez, çevresi açılır.", "en": "A ship hit on every square sinks. Ships never touch, so the water round it opens." },
+    { "tr": "Beş geminin hepsini ilk batıran kazanır.", "en": "The first to sink all five ships wins." }
+  ],
+  "by": "ibidi",
+  "table": "teal"
+}

@@ -1,0 +1,13 @@
+{
+  "Pick a square of their sea.": "Rakibin denizinden bir kare seç.",
+  "You know what is there already.": "Orada ne olduğunu biliyorsun.",
+  "Hit! Fire again.": "Vurdun! Bir daha at.",
+  "Sunk! Fire again.": "Battı! Bir daha at.",
+  "{who} hit your ship.": "{who} bir gemini vurdu.",
+  "{who} sank your ship.": "{who} bir gemini batırdı.",
+  "Time ran out for {who}: a shot was fired for them.": "{who} için süre doldu, bir atış yapıldı.",
+  "Your sea": "Senin denizin",
+  "{name}'s sea": "Deniz: {name}",
+  "Still to sink": "Batırılacaklar",
+  "Square {n}": "{n}. kare"
+}

@@ -1,0 +1,8 @@
+{
+  "Pick a card.": "Bir kart seç.",
+  "That pair is taken.": "Bu çift alınmış.",
+  "Pick another card.": "Başka bir kart seç.",
+  "You found a pair: play again.": "Çifti buldun, bir daha oyna.",
+  "Time ran out for {who}: a card was turned for them.": "{who} için süre doldu, bir kart açıldı.",
+  "Card {n}": "{n}. kart"
+}

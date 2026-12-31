@@ -1,0 +1,21 @@
+.field { --cols: 7; --rows: 7; --gap: 4px; --board: var(--band); --room: 48px; padding: 6px; border-radius: 18px; }
+.square { display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 9px; background: color-mix(in srgb, var(--piece, var(--well)) 26%, var(--face)); font: 800 min(5.6vw, 25px)/1 var(--font-display); }
+.square:not([data-side]) { background: var(--well); }
+/* Closed: a lid that can be lifted. */
+.square.closed { background: #6f83b8; box-shadow: inset 0 -4px 0 rgb(14 33 72 / 0.35), inset 0 2px 0 rgb(255 255 255 / 0.28); }
+.mine .closed { background: #8ea3da; }
+.mine .closed:active { background: var(--honey); }
+@media (hover: hover) { .mine .closed:hover { background: #a9bbea; } }
+.square.hit { background: color-mix(in srgb, var(--alert) 70%, var(--face)); }
+.square.last { box-shadow: inset 0 0 0 2.5px var(--text); }
+.square[data-n='1'] { color: color-mix(in srgb, var(--blue) 72%, var(--text)); }
+.square[data-n='2'] { color: var(--mint-text); }
+.square[data-n='3'] { color: var(--alert-text); }
+.square[data-n='4'], .square[data-n='5'], .square[data-n='6'], .square[data-n='7'], .square[data-n='8'] { color: color-mix(in srgb, #9333ea 60%, var(--text)); }
+.opens { animation: opens 0.22s calc(var(--far) * 55ms) ease-out backwards; }
+@keyframes opens { from { background: #8ea3da; color: transparent; transform: scale(0.86); } }
+
+.tallies { display: flex; flex: none; justify-content: space-between; width: min(100%, 480px, 100vh - 74px); }
+.tally { display: flex; align-items: center; gap: 4px; padding: 3px 7px 3px 4px; border: 2px solid var(--ink-fixed); border-radius: 99px; background: #fff; box-shadow: 0 2px 0 var(--ink-fixed); }
+.badge { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--ink-fixed); border-radius: 50%; background: var(--piece); font-size: 11px; }
+.slot { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: #d5deee; font-size: 14px; }

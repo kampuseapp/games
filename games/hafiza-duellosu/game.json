@@ -1,0 +1,19 @@
+{
+  "id": "hafiza-duellosu",
+  "kit": 2,
+  "name": { "tr": "Hafıza Düellosu", "en": "Memory Duel" },
+  "emoji": "🃏",
+  "kind": "table",
+  "players": { "min": 2, "max": 4 },
+  "turnSeconds": 20,
+  "about": { "tr": "Eşleri bul, en çok çifti topla.", "en": "Find the pairs, collect the most." },
+  "how": [
+    { "tr": "Sıran gelince iki kart aç.", "en": "On your turn, turn two cards over." },
+    { "tr": "İkisi aynıysa çift senin olur ve bir daha oynarsın.", "en": "If they are the same, the pair is yours and you play again." },
+    { "tr": "Farklıysa kapanırlar. Yerlerini aklında tut!", "en": "If not, they turn back. Remember where they were!" },
+    { "tr": "Kartlar bitince en çok çifti olan kazanır.", "en": "When the cards are gone, the most pairs win." }
+  ],
+  "by": "ibidi",
+  "table": "green",
+  "colors": true
+}

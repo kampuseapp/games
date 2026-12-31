@@ -1,0 +1,9 @@
+{
+  "Pick a square.": "Bir kare seç.",
+  "Play on the lit board.": "Işıklı tahtada oyna.",
+  "That board is finished.": "O tahta bitti.",
+  "That square is taken.": "Bu kare dolu.",
+  "Play on any board.": "İstediğin tahtada oyna.",
+  "Time ran out for {who}: a square was picked for them.": "{who} için süre doldu, bir kare seçildi.",
+  "Board {b}, square {c}": "{b}. tahta, {c}. kare"
+}

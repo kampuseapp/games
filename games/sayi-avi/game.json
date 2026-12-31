@@ -1,0 +1,18 @@
+{
+  "id": "sayi-avi",
+  "kit": 2,
+  "name": { "tr": "Sayı Avı", "en": "Number Hunt" },
+  "emoji": "🔢",
+  "kind": "table",
+  "players": { "min": 2, "max": 2 },
+  "turnSeconds": 45,
+  "about": { "tr": "Rakibin gizli sayısını önce sen bul.", "en": "Find their secret number first." },
+  "how": [
+    { "tr": "İkinizin de dört farklı rakamlı gizli bir sayısı var. Rakibinkini tahmin et.", "en": "You each have a secret number of four different digits. Guess theirs." },
+    { "tr": "Yeşil artı: rakam doğru yerde. Sarı eksi: rakam var ama yeri başka.", "en": "Green plus: a digit in its right place. Yellow minus: it is there, in another place." },
+    { "tr": "Dördünü de doğru yerde bilen kazanır.", "en": "All four in their right places wins." },
+    { "tr": "Önce başlayan bulursa rakibin son bir tahmin hakkı olur.", "en": "If whoever began finds it, the other has one last guess." }
+  ],
+  "by": "ibidi",
+  "table": "teal"
+}

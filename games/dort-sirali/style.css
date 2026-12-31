@@ -1,0 +1,31 @@
+/* A honeycomb: the slots and the pieces are its cells. Colours and outlines are the theme's. */
+.comb { --cols: 7; --rows: 6; --gap: 5px; --board: var(--card); --well: var(--press); --hex: polygon(40.0% 5.0%, 45.0% 3.1%, 50.0% 2.5%, 55.0% 3.1%, 60.0% 5.0%, 90.0% 20.0%, 94.4% 22.8%, 97.5% 26.2%, 99.4% 30.3%, 100.0% 35.0%, 100.0% 65.0%, 99.4% 69.7%, 97.5% 73.8%, 94.4% 77.2%, 90.0% 80.0%, 60.0% 95.0%, 55.0% 96.9%, 50.0% 97.5%, 45.0% 96.9%, 40.0% 95.0%, 10.0% 80.0%, 5.6% 77.2%, 2.5% 73.8%, 0.6% 69.7%, 0.0% 65.0%, 0.0% 35.0%, 0.6% 30.3%, 2.5% 26.2%, 5.6% 22.8%, 10.0% 20.0%); position: relative; padding: 8px; overflow: hidden; border-radius: 18px; }
+.slot { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; }
+.slot::before { content: ''; position: absolute; height: 100%; aspect-ratio: 0.92; clip-path: var(--hex); background: var(--well); }
+/* At night the theme's cards are blue, and blue pieces would be lost on them. */
+:root[data-time='night'] .comb { --board: #2b1a4a; --well: #44306f; }
+/* Where a piece would land, in the colour of whoever is to play it. */
+.slot.can::after { content: ''; position: absolute; width: 26%; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 50%; background: var(--piece); }
+
+/* The outline is a cell of ink with a smaller one in it; the drop of shadow is flat, as everywhere in Kampüse. */
+.piece { position: relative; height: 100%; aspect-ratio: 0.92; filter: drop-shadow(0 2px 0 var(--ink)); }
+.piece::before, .piece::after { content: ''; position: absolute; clip-path: var(--hex); }
+.piece::before { inset: 0; background: var(--ink); }
+.piece::after { inset: 2.5px; background: var(--piece); }
+/* A mark in each, for eyes that do not tell the colours apart: a dot, and a ring. */
+.piece[data-side='0']::after { background: radial-gradient(circle, var(--ink-fixed) 0 15%, transparent 17%), var(--piece); }
+.piece[data-side='1']::after { background: radial-gradient(circle, transparent 0 17%, #fff 19% 30%, transparent 32%), var(--piece); }
+
+.slot.last::before { height: 116%; background: var(--text); opacity: 0.28; }
+.decided .piece { opacity: 0.35; transition: opacity 0.3s 0.4s; }
+.decided .four .piece { opacity: 1; }
+.decided .four::before { height: 122%; background: var(--mint); opacity: 1; transition: background 0.3s 0.4s; }
+
+.columns { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 6px; }
+.columns button { padding: 0; border: 0; border-radius: 12px; background: transparent; }
+.mine .columns button:active { background: color-mix(in srgb, var(--piece) 28%, transparent); }
+
+/* From above the board, faster the further it falls, with one small bounce. */
+.falls { animation: falls calc(0.16s + 0.055s * var(--from)) cubic-bezier(0.5, 0, 0.9, 0.6) both, lands 0.18s calc(0.16s + 0.055s * var(--from)) ease-out; }
+@keyframes falls { from { transform: translateY(calc(var(--from) * -112%)); } }
+@keyframes lands { 40% { transform: translateY(-9%); } }

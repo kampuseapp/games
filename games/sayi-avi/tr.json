@@ -1,0 +1,13 @@
+{
+  "Pick four different digits.": "Dört farklı rakam seç.",
+  "The number does not begin with 0.": "Sayı 0 ile başlamaz.",
+  "You have tried that one.": "Bunu denemiştin.",
+  "{who} found your number. One last guess!": "{who} sayını buldu. Son bir tahmin hakkın var!",
+  "{who} has one last guess.": "{who} için son bir tahmin hakkı var.",
+  "Time ran out for {who}: a number was tried for them.": "{who} için süre doldu, bir sayı denendi.",
+  "Their number": "Rakibin sayısı",
+  "Your number": "Senin sayın",
+  "{name}'s number": "{name}: gizli sayı",
+  "Guess": "Dene",
+  "Delete": "Sil"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ultimate-xox",
+  "kit": 2,
+  "name": { "tr": "Ultimate XOX", "en": "Ultimate XOX" },
+  "emoji": "❌",
+  "kind": "table",
+  "players": { "min": 2, "max": 2 },
+  "turnSeconds": 30,
+  "about": { "tr": "Dokuz XOX, tek oyunda.", "en": "Nine games of XOX in one." },
+  "how": [
+    { "tr": "Seçtiğin kare, rakibin oynayacağı tahtayı da seçer: sağ üst kare, sağ üst tahta.", "en": "The square you pick also picks the board they play on: top right square, top right board." },
+    { "tr": "Bir tahtada üçünü yan yana getiren o tahtayı alır.", "en": "Three in a row on a board takes that board." },
+    { "tr": "Yan yana üç tahta alan kazanır.", "en": "Three boards in a row win." },
+    { "tr": "Gideceğin tahta bitmişse istediğin tahtada oynarsın.", "en": "If the board you are sent to is finished, play on any." }
+  ],
+  "by": "holy7thbeetle",
+  "table": "plum",
+  "colors": "xo"
+}

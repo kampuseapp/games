@@ -1,0 +1,26 @@
+.big { display: grid; flex: none; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 7px; width: min(100%, 480px, 100vh - 26px); aspect-ratio: 1; padding: 7px; border: 2px solid var(--ink); border-radius: 20px; background: var(--band); box-shadow: 0 4px 0 var(--ink); }
+.small { position: relative; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--well) 60%, var(--band)); }
+.cell { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 7px; background: color-mix(in srgb, var(--face) 62%, var(--band)); transition: background 0.2s; }
+.lit .cell { background: var(--face); }
+/* The board to play on: a ring in honey, whoever is to play. */
+.small.lit { background: var(--well); box-shadow: 0 0 0 3px var(--honey); }
+.mine .lit .cell:empty:active { background: color-mix(in srgb, var(--piece) 45%, var(--face)); }
+@media (hover: hover) { .mine .lit .cell:empty:hover { background: color-mix(in srgb, var(--piece) 25%, var(--face)); } }
+.cell.last { box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--text) 45%, transparent); }
+
+/* The marks, with the ink outline everything in Kampüse has: a smaller shape on a larger one. */
+.mark { position: relative; width: 74%; aspect-ratio: 1; }
+.x::before, .x::after { content: ''; position: absolute; inset: 0; }
+.x::before { background: var(--ink-fixed); clip-path: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%); }
+.x::after { background: var(--piece); clip-path: polygon(20% 10%, 50% 40%, 80% 10%, 90% 20%, 60% 50%, 90% 80%, 80% 90%, 50% 60%, 20% 90%, 10% 80%, 40% 50%, 10% 20%); }
+.o { border-radius: 50%; background: radial-gradient(closest-side, transparent 41%, var(--ink-fixed) 43% 51%, var(--piece) 53% 88%, var(--ink-fixed) 90%); }
+
+/* A board that was taken: its mark over the whole of it. */
+.done .cell { opacity: 0.35; }
+.small:has(.claim) .cell { opacity: 0.16; }
+.claim { position: absolute; inset: 8%; width: auto; pointer-events: none; }
+.claim.x::after { clip-path: polygon(20% 5%, 50% 35%, 80% 5%, 95% 20%, 65% 50%, 95% 80%, 80% 95%, 50% 65%, 20% 95%, 5% 80%, 35% 50%, 5% 20%); }
+.lands { animation: lands 0.34s cubic-bezier(0.25, 0.9, 0.35, 1.25) both; }
+@keyframes lands { from { transform: scale(1.9); opacity: 0; } }
+.decided .small:not(.row) { opacity: 0.4; }
+.decided .row { box-shadow: 0 0 0 3px var(--mint); }

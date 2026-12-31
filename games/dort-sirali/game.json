@@ -1,0 +1,18 @@
+{
+  "id": "dort-sirali",
+  "kit": 2,
+  "name": { "tr": "Dört Sıralı", "en": "Four in a Row" },
+  "emoji": "🔶",
+  "kind": "table",
+  "players": { "min": 2, "max": 2 },
+  "turnSeconds": 20,
+  "about": { "tr": "Dördünü yan yana getiren kazanır.", "en": "Four in a row wins." },
+  "how": [
+    { "tr": "Sıran gelince bir sütuna dokun: taşın en alttaki boş yere düşer.", "en": "On your turn, tap a column: your piece falls to its lowest empty place." },
+    { "tr": "Taşlarından dördünü yan yana, alt alta ya da çapraz dizen kazanır.", "en": "Four of your pieces in a row, a column or a diagonal wins." },
+    { "tr": "Rakibin üçe geldiyse önünü kes.", "en": "When the other one has three, block them." }
+  ],
+  "by": "ibidi",
+  "table": "plum",
+  "colors": true
+}

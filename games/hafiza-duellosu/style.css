@@ -1,0 +1,14 @@
+.cards { --cols: 4; --rows: 5; --gap: 8px; --board: transparent; padding: 0; border: 0; box-shadow: none; }
+.card { min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 14px; background: transparent; perspective: 500px; }
+.turning { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.32s cubic-bezier(0.4, 0.1, 0.3, 1.2); }
+.up .turning { transform: rotateY(180deg); }
+.back, .face { position: absolute; inset: 0; display: grid; place-items: center; border: 2px solid var(--ink-fixed); border-radius: 14px; box-shadow: 0 3px 0 var(--ink-fixed); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* The back: navy, with a cell of honey in the middle. */
+.back { background: #2a3f7c; }
+.comb { width: 44%; aspect-ratio: 0.92; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--honey); opacity: 0.35; transition: opacity 0.2s; }
+.mine .comb { opacity: 1; }
+.mine .card:not(.up):active .back { transform: translateY(3px); box-shadow: 0 0 0 var(--ink-fixed); }
+.face { background: var(--cream); font-size: min(9.5vw, 44px); line-height: 1; transform: rotateY(180deg); }
+/* A pair that was taken lies in the colour of whoever has it. */
+.taken .face { background: color-mix(in srgb, var(--piece) 55%, #fff); box-shadow: 0 0 0 var(--ink-fixed); transition: background 0.3s 0.3s; }
+.taken .face { font-size: min(7.5vw, 34px); }

@@ -1,0 +1,8 @@
+{
+  "Pick a square.": "Bir kare seç.",
+  "That square is open.": "Bu kare açık.",
+  "{who} stepped on a mine.": "{who} mayına bastı.",
+  "You stepped on a mine.": "Mayına bastın.",
+  "Time ran out for {who}: a square was opened for them.": "{who} için süre doldu, bir kare açıldı.",
+  "Square {n}": "{n}. kare"
+}

@@ -1,0 +1,39 @@
+/* Water and steel, the same at every hour. */
+.page { --water: #4aa3df; --deep: #2f7fc0; --steel: #dfe6f2; display: flex; flex: none; flex-direction: column; align-items: center; gap: 9px; width: 100%; }
+.sea { display: grid; grid-template: repeat(7, minmax(0, 1fr)) / repeat(7, minmax(0, 1fr)); gap: 3px; aspect-ratio: 1; padding: 5px; border: 2px solid var(--ink-fixed); border-radius: 18px; background: var(--deep); box-shadow: 0 4px 0 var(--ink-fixed); }
+.theirs { width: min(100%, 440px, 100vh - 186px); }
+.home { width: 128px; gap: 1.5px; padding: 3px; border-radius: 13px; }
+.square { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 8px; background: var(--water); }
+.home .square { border-radius: 4px; }
+.mine .square[data-mark='']:active { background: var(--honey); }
+@media (hover: hover) { .mine .square[data-mark='']:hover { background: #7cc3f0; } }
+
+/* What a shot told: water that is known is dark; a hit is a red peg, over the ship it hit. */
+.square[data-mark='miss'], .square[data-mark='clear'] { background: #2a70ab; }
+.square[data-mark='miss']::after, .square[data-mark='hit']::after, .square[data-mark='sunk']::after { content: ''; z-index: 2; width: 34%; aspect-ratio: 1; border-radius: 50%; background: #cfe6f7; }
+.square[data-mark='hit']::after, .square[data-mark='sunk']::after { width: 56%; border: 2px solid var(--ink-fixed); background: var(--alert); }
+.home .square[data-mark='hit']::after, .home .square[data-mark='sunk']::after { width: 72%; border-width: 1.5px; }
+.square[data-mark='hit'] { background: #f6c7a4; }
+.square.last { z-index: 3; box-shadow: 0 0 0 2.5px var(--honey); }
+.splash::before { content: ''; position: absolute; z-index: 3; inset: 0; border: 3px solid #fff; border-radius: 50%; opacity: 0; animation: splash 0.5s ease-out; pointer-events: none; }
+@keyframes splash { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+
+.hull { z-index: 1; margin: 4px; border: 2px solid var(--ink-fixed); border-radius: 99px; background: var(--steel); pointer-events: none; }
+.home .hull { margin: 1px; border-width: 1.5px; }
+.hull.sunk { background: #8794ad; }
+
+.under { display: flex; align-items: flex-start; justify-content: center; gap: 14px; width: min(100%, 440px, 100vh - 186px); }
+.part { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.rest { flex: 1; align-items: flex-start; }
+.afloat { display: flex; flex-wrap: wrap; gap: 7px 9px; padding-top: 3px; }
+.ship { display: flex; gap: 3px; padding: 4px 6px; border: 2px solid var(--ink-fixed); border-radius: 99px; background: var(--steel); box-shadow: 0 2px 0 var(--ink-fixed); }
+.deck { width: 11px; height: 11px; border-radius: 50%; background: #8794ad; }
+
+/* A low, wide place (a phone on its side, How to play): one's own sea beside theirs. */
+@media (max-height: 460px) and (min-width: 380px) {
+  .page { flex-direction: row; justify-content: center; gap: 12px; }
+  .theirs { width: min(62%, 100vh - 28px); }
+  .under { flex-direction: column; align-items: center; gap: 9px; width: 132px; }
+  .rest { flex: none; align-items: center; }
+  .afloat { justify-content: center; }
+}

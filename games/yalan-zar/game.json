@@ -1,0 +1,18 @@
+{
+  "id": "yalan-zar",
+  "kit": 2,
+  "name": { "tr": "Yalancı Zar", "en": "Liar's Dice" },
+  "emoji": "🎲",
+  "kind": "table",
+  "players": { "min": 2, "max": 4 },
+  "turnSeconds": 35,
+  "about": { "tr": "İddiayı yükselt, blöfü yakala.", "en": "Raise the bid, catch the bluff." },
+  "how": [
+    { "tr": "Zarlarını yalnız sen görürsün. Masada o sayıdan kaç tane olduğunu iddia et.", "en": "Only you see your dice. Bid how many of a number are on the whole table." },
+    { "tr": "Sonraki oyuncu iddiayı yükseltir: ya daha çok zar ya da daha büyük sayı.", "en": "The next player raises it: more dice, or a higher number." },
+    { "tr": "İnanmıyorsan “Yalancı!” de, zarlar açılır. Altıgenler jokerdir, her sayıya sayılır.", "en": "Don't believe it? Call “Liar!” and the dice are shown. Hexagons are wild: they count as any number." },
+    { "tr": "Yanılan bir zar kaybeder. Zarı kalan son kişi kazanır.", "en": "Whoever was wrong loses a die. The last one with dice wins." }
+  ],
+  "by": "ibidi",
+  "table": "green"
+}

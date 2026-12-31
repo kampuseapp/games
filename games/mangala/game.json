@@ -1,0 +1,19 @@
+{
+  "id": "mangala",
+  "kit": 2,
+  "name": { "tr": "Mangala", "en": "Mangala" },
+  "emoji": "🪨",
+  "kind": "table",
+  "players": { "min": 2, "max": 2 },
+  "turnSeconds": 30,
+  "about": { "tr": "Taşları dağıt, hazineni doldur.", "en": "Sow the stones, fill your treasury." },
+  "how": [
+    { "tr": "Önündeki kuyulardan birine dokun: taşları sırayla dağıtılır, ilki yerinde kalır.", "en": "Tap one of the pits in front of you: its stones are sown one by one, the first stays." },
+    { "tr": "Son taş hazinene düşerse bir daha oynarsın.", "en": "If the last stone falls in your treasury, you play again." },
+    { "tr": "Son taş rakibin kuyusunu çift yaparsa oradakiler senin.", "en": "If the last stone makes a pit of theirs even, you take what is in it." },
+    { "tr": "Son taş kendi boş kuyuna düşerse karşısındakiler de senin.", "en": "If it falls in an empty pit of yours, you take the ones across too." },
+    { "tr": "Kuyuları önce boşalan, rakibinde kalanları da alır. Taşı çok olan kazanır.", "en": "Whose pits empty first takes what the other has left. Most stones win." }
+  ],
+  "by": "ibidi",
+  "table": "green"
+}

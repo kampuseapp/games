@@ -1,0 +1,22 @@
+/* A wooden board, the same at every hour; the stones are pebbles in Kampüse's colours. */
+.mangala { --wood: #c98f4f; --deep: #8d5b2b; display: grid; flex: none; grid-template: repeat(2, minmax(0, 1fr)) / 1.25fr repeat(6, minmax(0, 1fr)) 1.25fr; gap: 26px 3px; width: min(100%, 520px); height: min(320px, 100%); padding: 26px 7px; border: 2px solid var(--ink-fixed); border-radius: 26px; background: var(--wood); box-shadow: 0 4px 0 var(--ink-fixed); }
+.pit { position: relative; grid-column: var(--at); display: grid; place-items: center; min-width: 0; padding: 1px; border: 2px solid var(--ink-fixed); border-radius: 18px; background: var(--deep); transition: background 0.15s; }
+.pit.theirs { grid-row: 1; }
+.pit.mine { grid-row: 2; }
+.pit.store { grid-row: 1 / 3; border-radius: 20px; }
+.stones { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 1px; width: 100%; }
+.stone { flex: none; width: 13px; height: 13px; border: 1.5px solid var(--ink-fixed); border-radius: 50% 46% 52% 48%; background: var(--cream); }
+.stone:nth-child(4n + 2) { background: var(--honey); }
+.stone:nth-child(4n + 3) { background: #7fd1ff; }
+.stone:nth-child(4n) { background: #8be8b9; }
+.many .stone { width: 9px; height: 9px; }
+@media (min-width: 420px) { .stone { width: 15px; height: 15px; } .many .stone { width: 11px; height: 11px; } }
+.count { position: absolute; left: 0; right: 0; color: var(--ink-fixed); font: 800 15px/1 var(--font-display); text-align: center; }
+.theirs .count { top: -21px; }
+.mine .count { bottom: -21px; }
+.store .count { bottom: -21px; font-size: 17px; }
+.store.left .count { top: -21px; bottom: auto; }
+/* A pit that can be played: a honey ring. The one a stone has just fallen in: lit. */
+.pit.can { border-color: var(--ink-fixed); box-shadow: 0 0 0 2.5px var(--honey); }
+.pit.can:active { background: #a8733c; }
+.pit.grew { background: #b27a40; }

@@ -1,0 +1,29 @@
+/* Everything is placed by its column and row, --x and --y, on a field four gaps wide: --u is one gap. */
+.sheet { --u: calc((min(100vw - 24px, 460px, 100vh - 28px) - 52px) / 4); flex: none; padding: 24px; border: 2px solid var(--ink); border-radius: 20px; background: var(--face); box-shadow: 0 4px 0 var(--ink); }
+.field { position: relative; width: calc(var(--u) * 4); height: calc(var(--u) * 4); }
+.field > * { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); }
+.dot { width: 16px; height: 16px; margin: -8px; border: 2px solid var(--ink); border-radius: 50%; background: var(--cream); pointer-events: none; }
+
+/* A line not drawn yet is a groove; one that is drawn is a stick in the colour of whoever drew it. */
+.line { border-radius: 99px; background: var(--well); pointer-events: none; }
+.line.flat { width: calc(var(--u) - 22px); height: 6px; margin: -3px 11px; }
+.line.tall { width: 6px; height: calc(var(--u) - 22px); margin: 11px -3px; }
+.mine .line:not(.drawn) { background: color-mix(in srgb, var(--piece) 38%, var(--well)); }
+.line.drawn { border: 2px solid var(--ink); background: var(--piece); }
+.line.flat.drawn { width: calc(var(--u) - 8px); height: 11px; margin: -5.5px 4px; }
+.line.tall.drawn { width: 11px; height: calc(var(--u) - 8px); margin: 4px -5.5px; }
+.line.last { box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 26%, transparent); }
+.line.new.flat { animation: across 0.2s ease-out; }
+.line.new.tall { animation: down 0.2s ease-out; }
+@keyframes across { from { transform: scaleX(0.1); } }
+@keyframes down { from { transform: scaleY(0.1); } }
+
+.gap { width: var(--u); height: var(--u); padding: 0; border: 0; background: transparent; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.gap.flat { margin-top: calc(var(--u) / -2); }
+.gap.tall { margin-left: calc(var(--u) / -2); }
+.mine .gap:active + .line { background: var(--piece); }
+@media (hover: hover) { .mine .gap:hover + .line { background: var(--piece); } }
+
+.box { display: grid; place-items: center; width: var(--u); height: var(--u); font-size: calc(var(--u) * 0.36); pointer-events: none; }
+.box[data-side]::before { content: ''; position: absolute; inset: 9px; border-radius: 10px; background: var(--piece); }
+.box .k-mark { position: relative; }
