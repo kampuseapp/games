@@ -1,0 +1,30 @@
+{
+  "id": "duvar-kosusu",
+  "kit": 2,
+  "name": { "tr": "Duvar Koşusu", "en": "Wall Runner" },
+  "emoji": "🧱",
+  "kind": "table",
+  "players": { "min": 2, "max": 2 },
+  "turnSeconds": 25,
+  "about": {
+    "tr": "Karşı kenara ilk ulaşan kazanır! Sıran geldiğinde piyonunu ilerlet ya da duvar ör.",
+    "en": "First to reach the opposite edge wins! Move your pawn or place a wall on your turn."
+  },
+  "how": [
+    {
+      "tr": "Sıran gelince vurgulanan karelerden birine dokunup piyonunu ilerlet.",
+      "en": "On your turn, tap a highlighted square to move your pawn."
+    },
+    {
+      "tr": "Rakibinin yolunu uzatmak için Duvar ━ veya Duvar ┃ seçip bir kesişime dokun.",
+      "en": "To slow down your opponent, pick Wall ━ or Wall ┃ and tap an intersection."
+    },
+    {
+      "tr": "Rakibinin önündeysen üzerinden atlayabilirsin; hedef kenara ilk ulaşan kazanır.",
+      "en": "You can jump over an adjacent opponent; first to the far edge wins."
+    }
+  ],
+  "by": "ibidi",
+  "table": "brick",
+  "colors": true
+}

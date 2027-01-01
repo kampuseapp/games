@@ -1,0 +1,13 @@
+{
+  "Move": "Yürü",
+  "Wall ━": "Duvar ━",
+  "Wall ┃": "Duvar ┃",
+  "Invalid move.": "Geçersiz hamle.",
+  "Cannot move there.": "Oraya yürüyemezsin.",
+  "No walls left.": "Duvarın kalmadı.",
+  "Invalid wall position.": "Geçersiz duvar konumu.",
+  "Wall intersection is occupied.": "Bu kesişimde zaten duvar var.",
+  "Wall overlaps an existing wall.": "Duvar mevcut duvarla çakışıyor.",
+  "Wall blocks all paths.": "Duvar tüm yolları kapatamaz!",
+  "Walls left: {n}": "Kalan duvar: {n}"
+}

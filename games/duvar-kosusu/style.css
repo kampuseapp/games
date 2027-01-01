@@ -1,0 +1,105 @@
+/* Duvar Koşusu: 7x7 board with wall grooves and 3 mode buttons, styled with Kampüse's theme. */
+.board-wrap {
+  width: min(100%, 420px, calc(100vh - 84px));
+  padding: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr 8px) 1fr;
+  grid-template-rows: repeat(6, 1fr 8px) 1fr;
+  aspect-ratio: 1;
+  width: 100%;
+  position: relative;
+}
+
+.cell {
+  border: 1.5px solid var(--press);
+  border-radius: 7px;
+  background: var(--card);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+
+.cell.goal-0 { border-top: 3px solid var(--p0); }
+.cell.goal-1 { border-bottom: 3px solid var(--p1); }
+
+.cell.legal {
+  background: var(--mint-soft);
+  border-color: var(--mint);
+}
+.cell.legal::after {
+  content: '';
+  width: 28%;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--mint);
+}
+.cell.wall-target:hover { background: var(--honey-soft); }
+
+.pawn {
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+  background: var(--piece, var(--cream));
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  z-index: 2;
+}
+
+.inter {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: default;
+  z-index: 3;
+}
+.inter.open { cursor: pointer; }
+.inter.open::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--muted);
+}
+.inter.open:active::after {
+  background: var(--honey);
+  transform: translate(-50%, -50%) scale(1.4);
+}
+
+.wall-bar {
+  background: var(--comb);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--ink);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: min(100%, 420px, calc(100vh - 84px));
+}
+.mode-btn {
+  padding: 0 6px;
+  white-space: nowrap;
+}
