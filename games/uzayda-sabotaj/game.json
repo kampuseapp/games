@@ -1,0 +1,30 @@
+{
+  "id": "uzayda-sabotaj",
+  "kit": 2,
+  "name": { "tr": "Uzayda Sabotaj", "en": "Space Sabotage" },
+  "emoji": "🚀",
+  "kind": "table",
+  "players": { "min": 3, "max": 4 },
+  "turnSeconds": 25,
+  "about": {
+    "tr": "Mürettebat görevleri tamamlayıp casusu bulmaya çalışır, sabotajcı gemiyi ele geçirmeye.",
+    "en": "Crewmates finish tasks and hunt the saboteur while the saboteur tries to take the ship."
+  },
+  "how": [
+    {
+      "tr": "Sıran gelince koridorla bağlı komşu bir odaya geç.",
+      "en": "On your turn, move to an adjacent room along a corridor."
+    },
+    {
+      "tr": "Odadaki görevi tamamla; sabotajcıysan sabote et, havalandır veya ele.",
+      "en": "Complete the room's task, or as the saboteur, sabotage, vent or eliminate."
+    },
+    {
+      "tr": "Ceset bildir veya acil toplantı başlatıp şüpheliyi oyla.",
+      "en": "Report a body or call a meeting and vote out the suspect."
+    }
+  ],
+  "by": "ibidi",
+  "table": "navy",
+  "colors": true
+}

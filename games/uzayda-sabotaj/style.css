@@ -1,0 +1,354 @@
+/* Uzayda Sabotaj: fits cleanly inside 360x480 using Kampüse theme tokens. */
+.ship-board {
+  width: min(100%, 400px);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--surface);
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.role-badge {
+  padding: 3px 10px;
+  font-size: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.role-badge.crew {
+  background: var(--mint-soft);
+  color: var(--mint-text);
+}
+
+.role-badge.impostor {
+  background: var(--alert-soft);
+  color: var(--alert-text);
+}
+
+.task-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.task-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.task-bar {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.task-fill {
+  height: 100%;
+  background: var(--mint);
+  transition: width 0.25s;
+}
+
+.alert-banner {
+  padding: 5px 8px;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  background: var(--alert-soft);
+  color: var(--alert-text);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ship-log {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  min-height: 18px;
+}
+
+.log-chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  border: 1px solid var(--press);
+}
+
+.map-wrap {
+  position: relative;
+}
+
+.corridors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.corridor {
+  stroke: var(--press);
+  stroke-width: 1.6;
+  stroke-opacity: 0.9;
+}
+
+.corridor.active {
+  stroke: var(--mint);
+  stroke-width: 2.4;
+}
+
+.vent-line {
+  stroke: var(--alert);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 2.5;
+  stroke-opacity: 0.75;
+}
+
+.map {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.room {
+  min-height: 68px;
+  padding: 6px 7px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  color: var(--text);
+  transition: transform 80ms, box-shadow 80ms;
+}
+
+.room:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.room.here {
+  background: var(--honey-soft);
+}
+
+.room.adj {
+  border-color: var(--mint);
+  background: var(--mint-soft);
+}
+
+.room.sabotaged {
+  border-color: var(--alert);
+  background: var(--alert-soft);
+}
+
+.room.fog {
+  opacity: 0.78;
+}
+
+.room-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.room-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.room-tags {
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.room-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.p-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--ink);
+  max-width: 100%;
+}
+
+.p-chip.now {
+  background: var(--honey);
+  color: var(--ink-fixed);
+}
+
+.p-chip.dead {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.p-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--piece);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.p-mark {
+  font-size: 7px;
+}
+
+.p-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 68px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.act-btn {
+  flex: 1 1 46%;
+  font-size: 12px;
+  padding: 0 8px;
+}
+
+.act-btn.danger {
+  background: var(--alert-soft);
+  color: var(--alert-text);
+}
+
+.act-btn.vent {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.meeting {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--card);
+}
+
+.meeting-title {
+  font-size: 13px;
+  text-align: center;
+  color: var(--alert-text);
+}
+
+.vote-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vote-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vote-who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vote-btn {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+.mini-modal {
+  position: fixed;
+  inset: 0;
+  background: rgb(14 33 72 / 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 30;
+}
+
+.mini-card {
+  width: 100%;
+  max-width: 260px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.mini-title {
+  font-size: 14px;
+}
+
+.mini-sub {
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mini-btn {
+  font-size: 18px;
+}
+
+.mini-btn.done {
+  background: var(--mint-soft);
+  color: var(--mint-text);
+}
