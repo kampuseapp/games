@@ -1,0 +1,73 @@
+/* Renk Fethi: 8x8 color territory board and 6-color palette, using Kampüse's theme. */
+.conquest {
+  --cols: 8;
+  --rows: 8;
+  --gap: 3px;
+  --room: 66px;
+  --board: var(--face);
+  --c0: #ef4444;
+  --c1: #f59e0b;
+  --c2: #10b981;
+  --c3: #3b82f6;
+  --c4: #8b5cf6;
+  --c5: #ec4899;
+}
+
+.cell {
+  border-radius: 6px;
+  font-size: clamp(9px, 2.8vw, 13px);
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.cell.unowned {
+  opacity: 0.62;
+  background-image: radial-gradient(rgb(14 33 72 / 0.22) 1.5px, transparent 1.5px);
+  background-size: 6px 6px;
+}
+
+.cell.owned {
+  box-shadow: inset 0 0 0 1.5px rgb(14 33 72 / 0.28);
+}
+
+.cell.mine {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.85), inset 0 0 0 3.5px rgb(14 33 72 / 0.3);
+}
+
+.cell .k-mark {
+  filter: drop-shadow(0 1px 0 rgb(14 33 72 / 0.45));
+}
+
+.c0 { background-color: var(--c0); }
+.c1 { background-color: var(--c1); }
+.c2 { background-color: var(--c2); }
+.c3 { background-color: var(--c3); }
+.c4 { background-color: var(--c4); }
+.c5 { background-color: var(--c5); }
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 480px, calc((100vh - 24px - var(--room)) * var(--cols) / var(--rows)));
+}
+
+.swatch {
+  min-height: 46px;
+  padding: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgb(14 33 72 / 0.65);
+}
+
+.swatch.can {
+  box-shadow: 0 0 0 2.5px var(--honey), 0 3px 0 var(--ink);
+}
+
+.swatch.can:active:not(:disabled) {
+  box-shadow: 0 0 0 2.5px var(--honey), 0 0 0 var(--ink);
+}
+
+.swatch.used {
+  opacity: 0.55;
+}

@@ -1,0 +1,30 @@
+{
+  "id": "renk-fethi",
+  "kit": 2,
+  "name": { "tr": "Renk Fethi", "en": "Color Conquest" },
+  "emoji": "🎨",
+  "kind": "table",
+  "players": { "min": 2, "max": 4 },
+  "turnSeconds": 20,
+  "about": {
+    "tr": "Bir renk seç, komşu aynı renkli kareleri fethet. En çok alanı kaplayan kazanır.",
+    "en": "Pick a color to capture adjacent matching squares. Most territory wins."
+  },
+  "how": [
+    {
+      "tr": "Sıran gelince alttan bir renk seç ve bölgeni o renge boya.",
+      "en": "On your turn, pick a color to paint your territory."
+    },
+    {
+      "tr": "Bölgene komşu aynı renkli boş kareler de senin olur.",
+      "en": "Adjacent empty squares of that color join your territory."
+    },
+    {
+      "tr": "Rakiplerin rengini seçemezsin. En çok kareyi alan kazanır!",
+      "en": "Active players' colors are locked. Most squares wins!"
+    }
+  ],
+  "by": "ibidi",
+  "table": "navy",
+  "colors": true
+}
